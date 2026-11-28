@@ -690,7 +690,7 @@ body.lhero .head:not(.solid) .brand .c{opacity:0}
 }
 
 /* 정원치유란: 핵심만 */
-.gdef-s .nw{white-space:nowrap}
+.gdef-s .nw{white-space:nowrap}.abx-txt .abx-lead{text-wrap:balance}
 .abx-txt .gdef-s{margin:4px 0 0;font-family:var(--f-title);font-weight:500;font-size:clamp(19px,1.45vw,23px);line-height:1.85;color:var(--green);word-break:keep-all}
 .abx-txt .gdef-cite{margin:-8px 0 0;font-size:12.5px;color:var(--muted)}
 .gkey{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;margin-top:14px;padding-top:26px;border-top:1px solid var(--line)}
@@ -836,6 +836,7 @@ h1,h2,h3,.gh2,.gdef-s,.abx-lead,.abx-sdg,.vs-slide blockquote,.gdef-q{text-wrap:
 .partners .shead{margin-bottom:var(--hgap)!important}
 </style>
 <style id="sq-buttons">/* 모든 버튼·라벨 사각형 */.ab-nav,.bk-go,.eb-go,.etabs button,.ltabs button,.vs-ctrl button,.kakao,.ctype .cgo svg,.padd,.ebadge,.bfeat .blabel,.lsoon,.gchips li{border-radius:0!important}</style>
+<style id="kbreak">.nw{white-space:nowrap}@media (max-width:760px){br.bd{display:none}}</style>
 </head>
 <body class="lhero">
 
@@ -894,7 +895,7 @@ h1,h2,h3,.gh2,.gdef-s,.abx-lead,.abx-sdg,.vs-slide blockquote,.gdef-q{text-wrap:
         <h2 class="gh2">참가자 이야기</h2>
       </header>
       <div class="vslider in" aria-roledescription="carousel" aria-label="참가자 후기">
-        <div class="vs-track"><figure class="vs-slide on" aria-hidden="false"><blockquote>“식물에 대한 자세한 설명이 너무 좋았고 직접 식물을 고르고 심어보는 것도 재미있는 경험이었습니다. 식물의 높이, 꽃이 피는 계절까지 신경써서 심어야 한다는 것도 알게 되었어요. 또 참여하고 싶어요.”</blockquote><figcaption>이이장 X 베러먼데이 식집사 클럽 · 이신*</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“가드닝에 관심만 많았었는데 대표님의 열띤 강의와 함께 해박한 지식을 얻어 식물박사가 된 같아요. 식재의 디테일한 부분까지 지도해 주셔서 감사합니다”</blockquote><figcaption>이이장 X 베러먼데이 식집사 클럽 · 신경*</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“추운 겨울이라 걱정했는데 오히려 흙냄새와 풀냄새에 흠뻑 취할 수 있어서 즐거웠습니다. 내년 봄을 기다릴 수 있는 소소한 기쁨을 만들어 주셔서 감사합니다.”</blockquote><figcaption>이이장 X 베러먼데이 식집사 클럽 · 이수*</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“쌤~ 저도 설계할 수 있다는 믿음을 알려주셔서 너무 감사드려요. 6주 동안 긍정적인 에너지로 좋은 가르침 받아 갑니다. 늘 응원 할게요”</blockquote><figcaption>정원 & 식재 디자인 스쿨 시즌 3 참가자</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“단순히 식재를 배우는 것이 아니라 식물을 이해하고 디자인에 관한 설명까지 덧붙여 주셔서 흥미로웠습니다. 사회적 경제 취지에 딱 맞는 클래스 였습니다.”</blockquote><figcaption>소셜온데이 클래스 ‘가을 치유 가드닝’ @ 소셜캠퍼스온 부산</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“오랜만에 흙도 만져보고 가을 구절초를 심으니 어린시절 생각나서 좋았어… 집에 가는 길에 싱글벙글 너무 좋았다고 다들 또 하자고 하시네요”</blockquote><figcaption>남구치매안심센터 가족힐링프로그램 참가 어르신</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“아이와 함께 식물 심으며 힐링도 되고 소중한 추억하나 더 쌓아서 좋았어요. 튤립 구근을 퀴즈 선물로 주셔서 신기했어요. 잘 심어 볼께요”</blockquote><figcaption>부산게임과몰입상담치료센터 참가 어린이</figcaption></figure></div>
+        <div class="vs-track"><figure class="vs-slide on" aria-hidden="false"><blockquote>“식물에 대한 자세한 설명이 너무 좋았고 직접 식물을 고르고 <span class="nw">심어보는 것도</span> 재미있는 경험이었습니다. 식물의 높이, 꽃이 피는 계절까지 신경써서 심어야 <span class="nw">한다는 것도</span> 알게 되었어요. 또 참여하고 싶어요.”</blockquote><figcaption>이이장 X 베러먼데이 식집사 클럽 · 이신*</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“가드닝에 관심만 많았었는데 대표님의 열띤 강의와 함께 해박한 지식을 얻어 식물박사가 된 같아요. 식재의 디테일한 부분까지 지도해 주셔서 감사합니다”</blockquote><figcaption>이이장 X 베러먼데이 식집사 클럽 · 신경*</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“추운 겨울이라 걱정했는데 오히려 흙냄새와 풀냄새에 흠뻑 <span class="nw">취할 수 있어서</span> 즐거웠습니다. 내년 봄을 <span class="nw">기다릴 수 있는</span> 소소한 기쁨을 만들어 주셔서 감사합니다.”</blockquote><figcaption>이이장 X 베러먼데이 식집사 클럽 · 이수*</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“쌤~ 저도 <span class="nw">설계할 수 있다는</span> 믿음을 알려주셔서 너무 감사드려요. 6주 동안 긍정적인 에너지로 좋은 가르침 받아 갑니다. 늘 응원 할게요”</blockquote><figcaption>정원 & 식재 디자인 스쿨 시즌 3 참가자</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“단순히 식재를 <span class="nw">배우는 것이</span> 아니라 식물을 이해하고 디자인에 관한 설명까지 덧붙여 주셔서 흥미로웠습니다. 사회적 경제 취지에 딱 맞는 클래스 였습니다.”</blockquote><figcaption>소셜온데이 클래스 ‘가을 치유 가드닝’ @ 소셜캠퍼스온 부산</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“오랜만에 흙도 만져보고 가을 구절초를 심으니 어린시절 생각나서 좋았어… 집에 가는 길에 싱글벙글 너무 좋았다고 다들 또 하자고 하시네요”</blockquote><figcaption>남구치매안심센터 가족힐링프로그램 참가 어르신</figcaption></figure><figure class="vs-slide" aria-hidden="true"><blockquote>“아이와 함께 식물 심으며 힐링도 되고 소중한 추억하나 더 쌓아서 좋았어요. 튤립 구근을 퀴즈 선물로 주셔서 신기했어요. 잘 심어 볼께요”</blockquote><figcaption>부산게임과몰입상담치료센터 참가 어린이</figcaption></figure></div>
         <div class="vs-ctrl"><button type="button" class="vs-prev" aria-label="이전 후기">←</button><span class="vs-count"><b>01</b> / 07</span><button type="button" class="vs-next" aria-label="다음 후기">→</button></div>
       </div>
     </div>
@@ -908,9 +909,9 @@ h1,h2,h3,.gh2,.gdef-s,.abx-lead,.abx-sdg,.vs-slide blockquote,.gdef-q{text-wrap:
     <header class="ghead in">
       <span class="eyebrow">For Organizations</span>
       <h2 class="gh2">기관·학교·기업 프로그램 문의</h2>
-      <p class="gbody">협업 목적과 참여자의 특성, 현장의 공간과 운영 여건에 맞춰 <br class="dbr">일회기 체험부터 계절의 변화를 함께 느낄 수 있는 다회기 프로그램까지 기획합니다.</p>
+      <p class="gbody">협업 목적과 참여자의 특성, 현장의 공간과 운영 여건에 맞춰 <br class="dbr">일회기 체험부터 계절의 변화를 함께 <span class="nw">느낄 수 있는</span> 다회기 프로그램까지 기획합니다.</p>
     </header>
-    <div class="iq-grid in"><a class="iq-card" href="이이장_문의.html" data-kakao="edu"><span class="gnum">01</span><h3>기관</h3><span class="iq-tag">공공·복지기관 · 정원치유와 지역 돌봄</span><p>인지저하 당사자와 돌봄 가족, 지역주민을 위한 정원치유 프로그램을 운영합니다.</p><span class="iq-go">문의하기 <i aria-hidden="true">→</i></span></a><a class="iq-card" href="이이장_문의.html" data-kakao="edu"><span class="gnum">02</span><h3>학교</h3><span class="iq-tag">학교·교육기관 · 식물과 정원을 통한 배움</span><p>참여자의 연령과 교육 목적에 맞춰 식물을 관찰하고 직접 심어 돌보는 가드닝 활동을 구성합니다.</p><span class="iq-go">문의하기 <i aria-hidden="true">→</i></span></a><a class="iq-card" href="이이장_문의.html" data-kakao="edu"><span class="gnum">03</span><h3>기업</h3><span class="iq-tag">임직원 웰니스 프로그램</span><p>임직원이 식물을 심고 가꾸며 식물 소재로 공예를 즐기고, 동료와 이야기를 나누는 시간을 마련합니다.</p><span class="iq-go">문의하기 <i aria-hidden="true">→</i></span></a><a class="iq-card" href="이이장_문의.html" data-kakao="edu"><span class="gnum">04</span><h3>어린이·청소년</h3><span class="iq-tag">어린이·청소년 프로그램 문의</span><span class="iq-go">문의하기 <i aria-hidden="true">→</i></span></a></div>
+    <div class="iq-grid in"><a class="iq-card" href="이이장_문의.html" data-kakao="edu"><span class="gnum">01</span><h3>기관</h3><span class="iq-tag">공공·복지기관 · 정원치유와 지역 돌봄</span><p>인지저하 당사자와 돌봄 가족, 지역주민을 위한 <span class="nw">정원치유 프로그램을</span> 운영합니다.</p><span class="iq-go">문의하기 <i aria-hidden="true">→</i></span></a><a class="iq-card" href="이이장_문의.html" data-kakao="edu"><span class="gnum">02</span><h3>학교</h3><span class="iq-tag">학교·교육기관 · 식물과 정원을 통한 배움</span><p>참여자의 연령과 교육 목적에 맞춰 식물을 관찰하고 직접 심어 돌보는 가드닝 활동을 구성합니다.</p><span class="iq-go">문의하기 <i aria-hidden="true">→</i></span></a><a class="iq-card" href="이이장_문의.html" data-kakao="edu"><span class="gnum">03</span><h3>기업</h3><span class="iq-tag">임직원 웰니스 프로그램</span><p>임직원이 식물을 심고 가꾸며 식물 소재로 공예를 즐기고, 동료와 이야기를 나누는 시간을 마련합니다.</p><span class="iq-go">문의하기 <i aria-hidden="true">→</i></span></a><a class="iq-card" href="이이장_문의.html" data-kakao="edu"><span class="gnum">04</span><h3>어린이·청소년</h3><span class="iq-tag">어린이·청소년 프로그램 문의</span><span class="iq-go">문의하기 <i aria-hidden="true">→</i></span></a></div>
   </div>
 </section>
 
@@ -938,7 +939,7 @@ h1,h2,h3,.gh2,.gdef-s,.abx-lead,.abx-sdg,.vs-slide blockquote,.gdef-q{text-wrap:
   <!-- 카카오톡 유형별 문의: 채널 개설 후 href를 https://pf.kakao.com/_채널ID/chat 으로 교체 -->
   <div class="sf-kakao">
     <h5>카카오톡으로 문의하기</h5>
-    <div class="kk-grid"><a class="kk-btn" href="#" data-kakao="garden" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>정원치유 프로그램 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="edu" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>교육·워크숍 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="design" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>정원·공간 디자인 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="voucher" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>바우처 이용 문의</span><span class="kk-arr">→</span></a></div>
+    <div class="kk-grid"><a class="kk-btn" href="#" data-kakao="garden" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span><span class="nw">정원치유 프로그램</span> 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="edu" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>교육·워크숍 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="design" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>정원·공간 디자인 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="voucher" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>바우처 이용 문의</span><span class="kk-arr">→</span></a></div>
   </div>
   <div class="sf-bot">
     <div class="sf-row">
@@ -1254,7 +1255,7 @@ async function loadServices(){
   function card(s){return '<a class="bk-card" href="'+esc(s.url)+'" target="_blank" rel="noopener" data-id="'+esc(s.id)+'">'+
     '<div class="gimg"><img src="'+esc(s.image)+'" alt="" loading="lazy"></div>'+
     '<div class="bk-body"><span class="bk-cat">'+esc(s.category)+'</span>'+
-    '<h3>'+esc(s.name)+(s.meta?' <small>'+esc(s.meta)+'</small>':'')+'</h3>'+
+    '<h3>'+esc(s.name)+(s.meta?'&nbsp;<small>'+esc(s.meta)+'</small>':'')+'</h3>'+
     '<p>'+esc(s.tagLine)+'</p><span class="bk-go">예약하기 <i aria-hidden="true">→</i></span></div></a>'}
   loadServices().then(function(items){
     if(!items.length){tabs.style.display='none';list.innerHTML='<p class="bk-empty">현재 예약 가능한 프로그램을 준비하고 있습니다.</p>';return}
@@ -1278,5 +1279,11 @@ w.querySelector('.vs-prev').addEventListener('click',function(){go(i-1)});w.quer
 var x0=null;w.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});w.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(d<0?i+1:i-1);x0=null});
 tm=setInterval(function(){go(i+1)},7000);})();
 </script>
+<script id="kbreak-js">(function(){var S='main p,main h2,main h3,main h4,main dd,main li,main figcaption,main blockquote,section p,section h2,section h3,section h4,section dd,section li,section figcaption,section blockquote';
+function fix(e){if(e.dataset.kb||e.closest('header,footer,nav,button'))return;if((e.textContent||'').trim().length<14)return;e.dataset.kb=1;
+var w=document.createTreeWalker(e,4),n,a=[];while(n=w.nextNode())a.push(n);
+for(var i=a.length-1;i>=0;i--){var t=a[i].data,m=t.replace(/\s+$/,'');if(!m)continue;var k=m.search(/\s+\S+$/);if(k>0){var last=m.slice(k).trim();if(last.length<=8)a[i].data=m.slice(0,k)+'\u00a0'+last+t.slice(m.length);}break;}}
+function run(r){(r||document).querySelectorAll(S).forEach(fix)}
+run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1){if(x.matches&&x.matches(S))fix(x);run(x)}})})}).observe(document.body,{childList:true,subtree:true});})();</script>
 </body>
 </html>

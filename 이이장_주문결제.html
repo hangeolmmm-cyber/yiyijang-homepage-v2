@@ -680,7 +680,7 @@ body.lhero .head:not(.solid) .brand .c{opacity:0}
 }
 
 /* 정원치유란: 핵심만 */
-.gdef-s .nw{white-space:nowrap}
+.gdef-s .nw{white-space:nowrap}.abx-txt .abx-lead{text-wrap:balance}
 .abx-txt .gdef-s{margin:4px 0 0;font-family:var(--f-title);font-weight:500;font-size:clamp(19px,1.45vw,23px);line-height:1.85;color:var(--green);word-break:keep-all}
 .abx-txt .gdef-cite{margin:-8px 0 0;font-size:12.5px;color:var(--muted)}
 .gkey{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;margin-top:14px;padding-top:26px;border-top:1px solid var(--line)}
@@ -935,6 +935,7 @@ html.cd-lock{overflow:hidden}
 @media (max-width:900px){.co-wrap{grid-template-columns:1fr}.co-sum{position:static}.co-pay{grid-template-columns:1fr 1fr}.co-form fieldset{grid-template-columns:1fr}}
 </style>
 <style id="sq-buttons">/* 모든 버튼·라벨 사각형 */.ab-nav,.bk-go,.eb-go,.etabs button,.ltabs button,.vs-ctrl button,.kakao,.ctype .cgo svg,.padd,.ebadge,.bfeat .blabel,.lsoon,.gchips li{border-radius:0!important}</style>
+<style id="kbreak">.nw{white-space:nowrap}@media (max-width:760px){br.bd{display:none}}</style>
 </head>
 <body class="lhero">
 
@@ -1000,7 +1001,7 @@ html.cd-lock{overflow:hidden}
           <label><input type="radio" name="gopaymethod" value="VBank"><span>무통장(가상계좌)</span></label>
           <label><input type="radio" name="gopaymethod" value="HPP"><span>휴대폰 결제</span></label>
         </div>
-        <p class="co-hint">카카오페이·네이버페이 등 간편결제는 KG이니시스 결제창에서 선택할 수 있도록 설정합니다.</p>
+        <p class="co-hint">카카오페이·네이버페이 등 간편결제는 KG이니시스 결제창에서 <span class="nw">선택할 수 있도록</span> 설정합니다.</p>
       </fieldset>
     </form>
 
@@ -1041,7 +1042,7 @@ html.cd-lock{overflow:hidden}
   <!-- 카카오톡 유형별 문의: 채널 개설 후 href를 https://pf.kakao.com/_채널ID/chat 으로 교체 -->
   <div class="sf-kakao">
     <h5>카카오톡으로 문의하기</h5>
-    <div class="kk-grid"><a class="kk-btn" href="#" data-kakao="garden" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>정원치유 프로그램 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="edu" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>교육·워크숍 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="design" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>정원·공간 디자인 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="voucher" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>바우처 이용 문의</span><span class="kk-arr">→</span></a></div>
+    <div class="kk-grid"><a class="kk-btn" href="#" data-kakao="garden" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span><span class="nw">정원치유 프로그램</span> 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="edu" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>교육·워크숍 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="design" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>정원·공간 디자인 문의</span><span class="kk-arr">→</span></a><a class="kk-btn" href="#" data-kakao="voucher" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.94-2.6c.5.06 1.02.1 1.54.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5z"/></svg><span>바우처 이용 문의</span><span class="kk-arr">→</span></a></div>
   </div>
   <div class="sf-bot">
     <div class="sf-row">
@@ -1365,5 +1366,11 @@ function payWithInicis(){
 }
 document.querySelector('.co-mclose').addEventListener('click',function(){document.getElementById('coModal').classList.remove('on')});
 </script>
+<script id="kbreak-js">(function(){var S='main p,main h2,main h3,main h4,main dd,main li,main figcaption,main blockquote,section p,section h2,section h3,section h4,section dd,section li,section figcaption,section blockquote';
+function fix(e){if(e.dataset.kb||e.closest('header,footer,nav,button'))return;if((e.textContent||'').trim().length<14)return;e.dataset.kb=1;
+var w=document.createTreeWalker(e,4),n,a=[];while(n=w.nextNode())a.push(n);
+for(var i=a.length-1;i>=0;i--){var t=a[i].data,m=t.replace(/\s+$/,'');if(!m)continue;var k=m.search(/\s+\S+$/);if(k>0){var last=m.slice(k).trim();if(last.length<=8)a[i].data=m.slice(0,k)+'\u00a0'+last+t.slice(m.length);}break;}}
+function run(r){(r||document).querySelectorAll(S).forEach(fix)}
+run();new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1){if(x.matches&&x.matches(S))fix(x);run(x)}})})}).observe(document.body,{childList:true,subtree:true});})();</script>
 </body>
 </html>
