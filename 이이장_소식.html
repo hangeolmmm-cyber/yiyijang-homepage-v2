@@ -841,6 +841,15 @@ h1,h2,h3,.gh2,.gdef-s,.abx-lead,.abx-sdg,.vs-slide blockquote,.gdef-q{text-wrap:
 .ltabs{justify-content:flex-start!important}
 .lmore{text-align:left!important;justify-content:flex-start!important;display:flex}
 </style>
+<style id="bl-grid5">/* 소식: 한 줄 최대 5개, 화면 크기에 따라 5·4·3·2·1개 / 더보기는 두 줄씩 */
+#bl-list .lgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:clamp(32px,2.6vw,44px) clamp(14px,1.2vw,20px)!important}
+@media (max-width:1799px){#bl-list .lgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (max-width:1399px){#bl-list .lgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:999px){#bl-list .lgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:599px){#bl-list .lgrid{grid-template-columns:1fr!important;gap:36px!important}}
+#bl-list .lcard h3{font-size:clamp(16px,1.15vw,19px)!important}
+#bl-list .lcard p{font-size:13.5px!important}
+</style>
 <style id="sq-buttons">/* 모든 버튼·라벨 사각형 */.ab-nav,.bk-go,.eb-go,.etabs button,.ltabs button,.vs-ctrl button,.kakao,.ctype .cgo svg,.padd,.ebadge,.bfeat .blabel,.lsoon,.gchips li{border-radius:0!important}</style>
 <style id="kbreak">.nw{white-space:nowrap}@media (max-width:760px){br.bd{display:none}}</style>
 </head>
@@ -1445,7 +1454,8 @@ async function loadPosts(){
 /* 목록 공통 렌더러: 분류 탭 + 카드 + 더보기 (데이터만 바꾸면 그대로 동작) */
 function renderList(o){
   var tabs=document.getElementById(o.tabs),grid=document.getElementById(o.grid),more=document.getElementById(o.more);
-  var cur='전체',shown=o.step;
+  function st(){return typeof o.step==='function'?o.step():o.step}
+  var cur='전체',shown=st();
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function list(){return o.items.filter(function(it){return cur==='전체'||(it.cats||[]).indexOf(cur)>-1})}
   function draw(){
@@ -1456,8 +1466,8 @@ function renderList(o){
   }
   var cats=['전체'].concat(o.cats.filter(function(c){return o.items.some(function(it){return (it.cats||[]).indexOf(c)>-1})}));
   tabs.innerHTML=cats.map(function(c){return '<button type="button" role="tab" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
-  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.cat;shown=o.step;draw()});
-  more.querySelector('button').addEventListener('click',function(){shown+=o.step;draw()});
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.cat;shown=st();draw()});
+  more.querySelector('button').addEventListener('click',function(){shown+=st();draw()});
   draw();
 }
 
@@ -1465,7 +1475,7 @@ loadPosts().then(function(items){
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var f=items[0],fe=document.getElementById('blFeat');
   if(f){fe.href=f.url;fe.innerHTML='<div class="gimg"><img src="'+esc(f.image)+'" alt=""></div><div class="bft"><span class="blabel">최신 글</span><span class="lmeta">'+esc((f.cats||[])[0]||'')+' <i>'+esc(f.date)+'</i></span><h3>'+esc(f.title)+'</h3><p>'+esc(f.excerpt)+'</p><span class="elink">글 읽기 →</span></div>';}else{fe.remove();}
-  renderList({tabs:'blTabs',grid:'blGrid',more:'blMore',step:6,cats:BLOG_CATS,items:items.slice(1),card:function(it,esc){
+  renderList({tabs:'blTabs',grid:'blGrid',more:'blMore',step:function(){var g=document.getElementById('blGrid');var n=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length||3;return n*2},cats:BLOG_CATS,items:items.slice(1),card:function(it,esc){
     return '<a class="lcard" href="'+esc(it.url)+'" target="_blank" rel="noopener"><div class="gimg"><img src="'+esc(it.image)+'" alt="" loading="lazy"></div>'+
       '<span class="lmeta">'+esc((it.cats||[])[0]||'')+' <i>'+esc(it.date)+'</i></span><h3>'+esc(it.title)+'</h3><p>'+esc(it.excerpt)+'</p></a>'}});
 });
