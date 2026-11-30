@@ -896,7 +896,7 @@ h1,h2,h3,.gh2,.gdef-s,.abx-lead,.abx-sdg,.vs-slide blockquote,.gdef-q{text-wrap:
       <span class="eyebrow">News &amp; Stories</span>
       <h2 class="gh2">이이장의 사회혁신 기록</h2>
     </header>
-    <a class="bfeat in" id="blFeat" href="#" target="_blank" rel="noopener"></a>
+    <a class="bfeat in" id="blFeat" href="#"></a>
     <div class="ltabs" id="blTabs" role="tablist" aria-label="글 분류"></div>
     <div class="lgrid" id="blGrid" aria-live="polite"></div>
     <div class="lmore" id="blMore"><button type="button" class="more">더보기 +</button></div>
@@ -1474,9 +1474,9 @@ function renderList(o){
 loadPosts().then(function(items){
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var f=items[0],fe=document.getElementById('blFeat');
-  if(f){fe.href=f.url;fe.innerHTML='<div class="gimg"><img src="'+esc(f.image)+'" alt=""></div><div class="bft"><span class="blabel">최신 글</span><span class="lmeta">'+esc((f.cats||[])[0]||'')+' <i>'+esc(f.date)+'</i></span><h3>'+esc(f.title)+'</h3><p>'+esc(f.excerpt)+'</p><span class="elink">글 읽기 →</span></div>';}else{fe.remove();}
+  if(f){fe.href='이이장_소식_상세.html#p-'+encodeURIComponent(f.id);fe.innerHTML='<div class="gimg"><img src="'+esc(f.image)+'" alt=""></div><div class="bft"><span class="blabel">최신 글</span><span class="lmeta">'+esc((f.cats||[])[0]||'')+' <i>'+esc(f.date)+'</i></span><h3>'+esc(f.title)+'</h3><p>'+esc(f.excerpt)+'</p><span class="elink">글 읽기 →</span></div>';}else{fe.remove();}
   renderList({tabs:'blTabs',grid:'blGrid',more:'blMore',step:function(){var g=document.getElementById('blGrid');var n=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length||3;return n*2},cats:BLOG_CATS,items:items.slice(1),card:function(it,esc){
-    return '<a class="lcard" href="'+esc(it.url)+'" target="_blank" rel="noopener"><div class="gimg"><img src="'+esc(it.image)+'" alt="" loading="lazy"></div>'+
+    return '<a class="lcard" href="이이장_소식_상세.html#p-'+encodeURIComponent(it.id)+'"><div class="gimg"><img src="'+esc(it.image)+'" alt="" loading="lazy"></div>'+
       '<span class="lmeta">'+esc((it.cats||[])[0]||'')+' <i>'+esc(it.date)+'</i></span><h3>'+esc(it.title)+'</h3><p>'+esc(it.excerpt)+'</p></a>'}});
 });
 </script>
