@@ -1478,7 +1478,7 @@ function renderList(o){
 
 loadProjects().then(function(items){
   renderList({tabs:'pfTabs',grid:'pfGrid',more:'pfMore',step:function(){var g=document.getElementById('pfGrid');var n=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length||3;return n*2},cats:PF_CATS,items:items,card:function(it,esc){
-    return '<a class="lcard" href="'+esc(it.url)+'" target="_blank" rel="noopener"><div class="gimg"><img src="'+esc(it.image)+'" alt="" loading="lazy"></div>'+
+    return '<a class="lcard" href="이이장_포트폴리오_상세.html#w-'+encodeURIComponent(it.id)+'"><div class="gimg"><img src="'+esc(it.image)+'" alt="" loading="lazy"></div>'+
       '<span class="lmeta">'+esc((it.cats||[])[0]||'')+'</span><h3>'+esc(it.title)+'</h3><p>'+esc(it.subtitle)+'</p></a>'}});
 });
 </script>
