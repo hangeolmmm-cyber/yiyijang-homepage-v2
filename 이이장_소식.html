@@ -1010,6 +1010,20 @@ body.ss-open{overflow:hidden}
 .sf-legal a{font-size:15.5px!important}
 .sf-top{font-size:15px!important}
 </style>
+<style id="s4-menu">
+/* 시안4 햄버거 메뉴: 마루부리 + 열기/닫기 모션 + 글자 순서대로 등장 */
+.menu>a{font-family:var(--f-title)!important;font-weight:400!important;letter-spacing:-.01em!important;position:relative}
+.menu>a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:center;transition:transform .4s cubic-bezier(.22,.7,.2,1)}
+.menu>a:hover::after,.menu>a:focus-visible::after{transform:scaleX(1)}
+.menu.m-in{animation:mIn .7s cubic-bezier(.76,0,.24,1) both}
+.menu.m-out{animation:mOut .55s cubic-bezier(.76,0,.24,1) both}
+@keyframes mIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+.menu.m-in>*{animation:mItem .8s cubic-bezier(.22,.7,.2,1) both;animation-delay:calc(.28s + var(--i,0) * .055s)}
+@keyframes mItem{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.menu.m-out>*{opacity:0;transform:translateY(-12px);transition:opacity .25s ease,transform .3s ease}
+@media (prefers-reduced-motion:reduce){.menu.m-in,.menu.m-out,.menu.m-in>*{animation:none!important}.menu.m-out>*{transition:none}}
+</style>
 </head>
 <body class="lhero">
 
@@ -1108,10 +1122,10 @@ body.ss-open{overflow:hidden}
   /* 메뉴 */
   var btn=document.getElementById('burger'),menu=document.getElementById('menu');
   var ICON_OPEN=btn.innerHTML,ICON_CLOSE='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.2"/></svg>';
-  function setMenu(open){menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');btn.innerHTML=open?ICON_CLOSE:ICON_OPEN;document.body.classList.toggle('menu-open',open);if(window.__lenis){open?window.__lenis.stop():window.__lenis.start()}}
-  btn.addEventListener('click',function(){setMenu(menu.hidden)});
+  var mOpen=false,mT,mRM=matchMedia('(prefers-reduced-motion: reduce)').matches;[].forEach.call(menu.children,function(c,i){c.style.setProperty('--i',i)});function setMenu(open){if(open===mOpen)return;mOpen=open;clearTimeout(mT);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');btn.innerHTML=open?ICON_CLOSE:ICON_OPEN;document.body.classList.toggle('menu-open',open);if(window.__lenis){open?window.__lenis.stop():window.__lenis.start()}if(open){menu.hidden=false;menu.classList.remove('m-out');void menu.offsetWidth;menu.classList.add('m-in')}else{menu.classList.remove('m-in');menu.classList.add('m-out');mT=setTimeout(function(){menu.hidden=true;menu.classList.remove('m-out')},mRM?0:560)}}
+  btn.addEventListener('click',function(){setMenu(!mOpen)});
   menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){setMenu(false);btn.focus()}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mOpen){setMenu(false);btn.focus()}});
   /* 부드러운 스크롤 */
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,lenis=null;
   if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.25,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))}});window.__lenis=lenis;(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}
