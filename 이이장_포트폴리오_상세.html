@@ -1428,7 +1428,7 @@ document.getElementById('lbN').addEventListener('click',function(){lbStep(1)});
 document.getElementById('lb').addEventListener('click',function(e){if(e.target.id==='lb')lbClose()});
 document.addEventListener('keydown',function(e){if(document.getElementById('lb').hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1)});
 function bindZoom(root,sel){var ims=[].slice.call(root.querySelectorAll(sel));var big=ims.map(function(m){return m.dataset.big||m.src});ims.forEach(function(m,i){m.addEventListener('click',function(){lbOpen(big,i)})})}
-window.addEventListener('hashchange',function(){location.reload()});
+/* 다음·이전 글로 넘어가면 항상 화면 맨 위에서 시작 */if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('hashchange',function(){try{if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true})}catch(e){}window.scrollTo(0,0);location.reload()});window.scrollTo(0,0);
 
 async function loadProject(id){
   var base=PROJECTS.filter(function(p){return p.id===id})[0]||null,ex=EXTRA[id]||{};
