@@ -822,6 +822,14 @@ body.ss-open{overflow:hidden}
 @keyframes mItem{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 .menu.m-out>*{opacity:0;transform:translateY(-12px);transition:opacity .25s ease,transform .3s ease}
 @media (prefers-reduced-motion:reduce){.menu.m-in,.menu.m-out,.menu.m-in>*{animation:none!important}.menu.m-out>*{transition:none}}
+/* 화면 높이가 낮아도(맥 독·브라우저 툴바) 메뉴가 잘리지 않게: 높이에 맞춰 글자·간격 축소 + 넘치면 메뉴 안에서 스크롤 */
+.menu{justify-content:flex-start!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:100px 24px 40px!important;box-sizing:border-box;gap:clamp(4px,1.5vh,24px)!important;font-size:clamp(19px,min(3.6vh,2.1vw),32px)!important}
+.menu>:first-child{margin-top:auto!important}
+.menu>:last-child{margin-bottom:auto!important}
+.menu .m-dl{margin-top:clamp(8px,2vh,18px)!important}
+@media (max-height:820px){.menu .m-dl a{padding:10px 20px!important;font-size:15px!important}.menu small{font-size:13px!important}}
+@media (max-height:620px){.menu .m-dl{flex-direction:row!important;width:auto!important;gap:10px!important}.menu .m-dl a{padding:8px 14px!important;font-size:14px!important}}
+@media (max-width:600px){.menu{font-size:clamp(19px,3.4vh,26px)!important}}
 </style>
 </head>
 <body class="lhero">
@@ -847,7 +855,7 @@ body.ss-open{overflow:hidden}
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 1h22M0 9h22" stroke="currentColor" stroke-width="1"/></svg></button>
   </div>
 </header>
-<div class="menu" id="menu" hidden>
+<div class="menu" id="menu" hidden data-lenis-prevent>
   <a href="이이장_About.html">About 이이장</a><a href="이이장_정원치유.html">정원치유</a><a href="이이장_교육워크숍.html">교육·워크숍</a><a href="이이장_정원공간디자인.html">정원·공간 디자인</a><a href="이이장_OurImpact.html">Our Impact</a><a href="이이장_포트폴리오.html">포트폴리오</a><a href="이이장_소식.html">소식</a><a href="이이장_SHOP.html">SHOP</a><a href="이이장_문의.html">문의·오시는 길</a>
   <div class="m-dl"><a href="자료/회사소개_이이장.pdf" download>회사소개서 <span>PDF ↓</span></a><a href="자료/정원치유 서비스 제안서_이이장.pdf" download>정원치유 제안서 <span>PDF ↓</span></a></div>
   <small>INSTAGRAM @yiyijang</small>
