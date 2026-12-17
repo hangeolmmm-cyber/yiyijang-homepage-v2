@@ -1062,6 +1062,10 @@ select:not(#ct-form select):not(#_r1):not(#_r2){-webkit-appearance:none!importan
 #ab-with .abw-orgs li{font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:var(--ink);padding:0 clamp(14px,1.6vw,24px);border-left:1px solid var(--line);white-space:nowrap}
 #ab-with .abw-orgs li:first-child{border-left:0}
 @media (max-width:640px){#ab-with .abw-orgs{gap:10px 0}#ab-with .abw-orgs li{white-space:normal;font-size:16px;padding:0 12px}}
+
+/* 함께하는 기관: 16개 모두 차례로 등장 + 줄 맨 앞 구분선 숨김 */
+#ab-with.sec.vis .abw-orgs.in>li:nth-child(1){transition-delay:0.25s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(2){transition-delay:0.31s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(3){transition-delay:0.37s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(4){transition-delay:0.43s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(5){transition-delay:0.49s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(6){transition-delay:0.55s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(7){transition-delay:0.61s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(8){transition-delay:0.67s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(9){transition-delay:0.73s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(10){transition-delay:0.79s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(11){transition-delay:0.85s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(12){transition-delay:0.91s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(13){transition-delay:0.97s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(14){transition-delay:1.03s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(15){transition-delay:1.09s}#ab-with.sec.vis .abw-orgs.in>li:nth-child(16){transition-delay:1.15s}
+#ab-with .abw-orgs li.rs{border-left-color:transparent}
 </style>
 <style id="s6-global">
 /* ===== 수정3 공통 ===== */
@@ -1572,6 +1576,9 @@ function round(){var W=window.innerWidth;document.querySelectorAll('main img,mai
 })}
 function hh(){var h=document.querySelector('.head');if(h&&!document.body.classList.contains('menu-open')&&!h.classList.contains('solid'))document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}hh();window.addEventListener('resize',hh);window.addEventListener('load',round);var mt;new MutationObserver(function(){clearTimeout(mt);mt=setTimeout(round,120)}).observe(document.body,{childList:true,subtree:true});var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(round,200)});setTimeout(round,600);window.__round5=round;
 })();
+</script>
+<script>/* abw-rowstart: 줄이 바뀌는 첫 기관 앞 구분선 숨김 */
+(function(){var u=document.querySelector('#ab-with .abw-orgs');if(!u)return;function f(){var p=null;[].forEach.call(u.children,function(li){var y=li.offsetTop;li.classList.toggle('rs',p===null||y>p+2);p=y})}f();addEventListener('resize',f);addEventListener('load',f);if(document.fonts)document.fonts.ready.then(f)})();
 </script>
 </body>
 </html>
