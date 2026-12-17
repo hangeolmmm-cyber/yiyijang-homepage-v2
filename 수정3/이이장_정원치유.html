@@ -1126,11 +1126,14 @@ select:not(#ct-form select):not(#_r1):not(#_r2){-webkit-appearance:none!importan
 <style id="s6-global">
 /* ===== 수정3 공통 ===== */
 /* 로고: 원래 로고 이미지(한자·문구 서체 그대로)를 크게 */
-.b-logo{display:block;flex:none;height:var(--lg-h,62px);aspect-ratio:641/226;background:var(--green,#24402F);-webkit-mask:url("https://static.wixstatic.com/media/ae4717_ad2edfc26e8f4f2a8d2f4a205d9bf9cd~mv2.png/v1/crop/x_66,y_186,w_641,h_226/fill/w_641,h_226,q_95/yiyijang-logo.png") left center/contain no-repeat;mask:url("https://static.wixstatic.com/media/ae4717_ad2edfc26e8f4f2a8d2f4a205d9bf9cd~mv2.png/v1/crop/x_66,y_186,w_641,h_226/fill/w_641,h_226,q_95/yiyijang-logo.png") left center/contain no-repeat}
+.b-logo{--lg-c:var(--green,#24402F);display:flex;align-items:flex-end;gap:calc(var(--lg-h,62px) * .14);flex:none;height:var(--lg-h,62px);background:none!important}
+.b-logo::before,.b-logo::after{content:"";display:block;flex:none;background:var(--lg-c)}
+.b-logo::before{height:calc(var(--lg-h,62px) * .8);aspect-ratio:347/226;-webkit-mask:url("https://static.wixstatic.com/media/ae4717_ad2edfc26e8f4f2a8d2f4a205d9bf9cd~mv2.png/v1/crop/x_66,y_186,w_347,h_226/fill/w_347,h_226,q_95/yiyijang-wordmark.png") left bottom/contain no-repeat;mask:url("https://static.wixstatic.com/media/ae4717_ad2edfc26e8f4f2a8d2f4a205d9bf9cd~mv2.png/v1/crop/x_66,y_186,w_347,h_226/fill/w_347,h_226,q_95/yiyijang-wordmark.png") left bottom/contain no-repeat}
+.b-logo::after{height:calc(var(--lg-h,62px) * .72);aspect-ratio:286/124;-webkit-mask:url("https://static.wixstatic.com/media/ae4717_ad2edfc26e8f4f2a8d2f4a205d9bf9cd~mv2.png/v1/crop/x_421,y_287,w_286,h_124/fill/w_572,h_248,q_95/yiyijang-tagline.png") left bottom/contain no-repeat;mask:url("https://static.wixstatic.com/media/ae4717_ad2edfc26e8f4f2a8d2f4a205d9bf9cd~mv2.png/v1/crop/x_421,y_287,w_286,h_124/fill/w_572,h_248,q_95/yiyijang-tagline.png") left bottom/contain no-repeat}
 .head .brand:not(#_r1){gap:0!important}
-body:has(#s1:not(.mhero)) .head:not(.solid) .b-logo{background:#F3EEDD}
-body.menu-open .head .b-logo{background:var(--green,#24402F)!important}
-.f5-logo .b-logo{--lg-h:66px;background:var(--sage-ink,#1F3527)}
+body:has(#s1:not(.mhero)) .head:not(.solid) .b-logo{--lg-c:#F3EEDD}
+body.menu-open .head .b-logo{--lg-c:var(--green,#24402F)!important}
+.f5-logo .b-logo{--lg-h:66px;--lg-c:var(--sage-ink,#1F3527)}
 /* 감각의 정원 로고: 구분선 없이, 이이장 로고와 간격 맞춤 */
 .head .brand-co:not(#_r1):not(#_r2){border:0!important;padding-left:0!important;margin-left:clamp(18px,2vw,30px)!important;gap:0!important}
 .head .brand-co .bc-gg:not(#_r1):not(#_r2){height:calc(var(--lg-h,62px) * .78)!important}
@@ -1159,6 +1162,10 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 }
 /* 사진·카드: 직사각형(둥근 모서리 없음) — 버튼·태그·입력칸은 그대로 */
 :is(.r5,.r5w,section img,section video,main img,.bpost,a.bp,.bp,.bpost .ph,.lcard,.lcard .gimg,.pcard,.gprog,.gprog .gimg,.pf-it,.pf-ov,.pg-card,.im5-ph,.ahist-ph,.pd-cover,.scol figure,.sc img,.wd-rel a,.pd-rel a,.cd-item img,.co-item img):not(.b-logo):not(#_r1):not(#_r2):not(#_r3){border-radius:0!important}
+/* 페이지 첫 분할 섹션: 고정 헤더 아래에서 시작 → 글 묶음이 보이는 영역의 세로 중앙에 오도록 */
+:is(#gt-voucher,#gt-what,#ds-garden).abx:not(#_r1):not(#_r2):not(#_r3):not(#_r4){margin-top:98px!important}
+@media (max-width:1100px){:is(#gt-voucher,#gt-what,#ds-garden).abx:not(#_r1):not(#_r2):not(#_r3):not(#_r4){margin-top:88px!important}}
+@media (max-width:640px){:is(#gt-voucher,#gt-what,#ds-garden).abx:not(#_r1):not(#_r2):not(#_r3):not(#_r4){margin-top:80px!important}}
 </style>
 </head>
 <body class="lhero">
