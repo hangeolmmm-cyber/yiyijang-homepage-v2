@@ -1258,7 +1258,9 @@ section.abx:not(#_r1):not(#_r2):not(#_r3){padding:0!important;margin-top:0!impor
 section.abx .abx-img:not(#_r1):not(#_r2):not(#_r3){margin:0!important;border-radius:0!important;height:auto!important;min-height:100%!important;aspect-ratio:auto!important;max-width:none!important;width:100%!important;align-self:stretch!important}
 section.abx .abx-img :is(img,video):not(#_r1):not(#_r2){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
 section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){align-self:center!important;padding:clamp(44px,4.4vw,80px) clamp(28px,5vw,96px)!important;max-width:720px!important;margin:0!important}
-section.abx.abx-r .abx-txt:not(#_r1):not(#_r2):not(#_r3){justify-self:end!important}
+/* 넓은 화면에서도 글 묶음은 칸 가운데 (사진 쪽에 붙지 않게) */
+section.abx.abx-r .abx-txt:not(#_r1):not(#_r2):not(#_r3){justify-self:center!important}
+@media (min-width:901px){section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){width:fit-content!important;justify-self:center!important}}
 @media (max-width:900px){
 section.abx:not(#_r1):not(#_r2):not(#_r3){grid-template-columns:1fr!important;min-height:0!important}
 section.abx .abx-img:not(#_r1):not(#_r2):not(#_r3){order:-1;aspect-ratio:4/3!important;min-height:0!important;height:auto!important}
