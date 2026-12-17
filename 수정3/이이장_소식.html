@@ -1265,6 +1265,11 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 :is(#gt-voucher,#gt-what,#ds-garden).abx:not(#_r1):not(#_r2):not(#_r3):not(#_r4){margin-top:98px!important}
 @media (max-width:1100px){:is(#gt-voucher,#gt-what,#ds-garden).abx:not(#_r1):not(#_r2):not(#_r3):not(#_r4){margin-top:88px!important}}
 @media (max-width:640px){:is(#gt-voucher,#gt-what,#ds-garden).abx:not(#_r1):not(#_r2):not(#_r3):not(#_r4){margin-top:80px!important}}
+/* 링크·버튼 위 커서: 꽃 → 작은 동그라미 (업체 요청) */
+.flower-cursor:not(#_r1){width:14px!important;height:14px!important;margin:-7px 0 0 -7px!important}
+.flower-cursor:not(#_r1) i{background:var(--green,#24402F)!important;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.85);animation:none!important;transform:scale(.3)!important;transition:transform .25s ease,opacity .2s!important}
+.flower-cursor.on:not(#_r1) i{transform:scale(1)!important;opacity:.9!important}
+.flower-cursor.down:not(#_r1) i{transform:scale(.75)!important}
 </style>
 </head>
 <body class="lhero">
