@@ -1246,6 +1246,12 @@ select:not(#ct-form select):not(#_r1):not(#_r2){-webkit-appearance:none!importan
 <style id="s6-co">
 #s1.mhero h1:not(#_r1):not(#_r2){font-size:clamp(28px,2.6vw,40px)!important}
 </style>
+<style id="s6-coform">
+/* 모바일: 주문서가 화면 밖으로 넘치지 않게 */
+@media (max-width:900px){.co-wrap:not(#_r1){grid-template-columns:minmax(0,1fr)!important}}
+#coForm fieldset{min-width:0}
+@media (max-width:900px){#coForm fieldset:not(#_r1){grid-template-columns:minmax(0,1fr)!important}#coForm fieldset>*{min-width:0}#coForm,#coForm *{max-width:100%}}
+</style>
 <style id="s6-global">
 /* ===== 수정3 공통 ===== */
 /* 로고: 원래 로고 이미지(한자·문구 서체 그대로)를 크게 */
@@ -1298,6 +1304,8 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 .flower-cursor:not(#_r1) i{background:var(--green,#24402F)!important;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.85);animation:none!important;transform:scale(.3)!important;transition:transform .25s ease,opacity .2s!important}
 .flower-cursor.on:not(#_r1) i{transform:scale(1)!important;opacity:.9!important}
 .flower-cursor.down:not(#_r1) i{transform:scale(.75)!important}
+/* 남은 둥근 박스도 직각으로: 프로그램 대상별 카드, 주문 요약, 약관 목차 */
+:is(.iq-card,.co-sum,.co-mbox,.lg-toc):not(#_r1):not(#_r2){border-radius:0!important}
 </style>
 </head>
 <body class="lhero">

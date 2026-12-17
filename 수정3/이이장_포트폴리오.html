@@ -1260,6 +1260,8 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 .flower-cursor:not(#_r1) i{background:var(--green,#24402F)!important;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.85);animation:none!important;transform:scale(.3)!important;transition:transform .25s ease,opacity .2s!important}
 .flower-cursor.on:not(#_r1) i{transform:scale(1)!important;opacity:.9!important}
 .flower-cursor.down:not(#_r1) i{transform:scale(.75)!important}
+/* 남은 둥근 박스도 직각으로: 프로그램 대상별 카드, 주문 요약, 약관 목차 */
+:is(.iq-card,.co-sum,.co-mbox,.lg-toc):not(#_r1):not(#_r2){border-radius:0!important}
 </style>
 </head>
 <body class="lhero">
