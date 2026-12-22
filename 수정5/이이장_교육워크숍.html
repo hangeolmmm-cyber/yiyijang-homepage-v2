@@ -1311,6 +1311,9 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 /* ===== 수정5 공통 ===== */
 /* 메뉴 글자체: 모든 페이지 명조로 통일 */
 .menu>a:not(.m-pdf):not(#_r1){font-family:'MaruBuri','Noto Serif KR',serif!important}
+/* 헤더 아래 구분선 삭제 (모든 페이지) */
+.head:not(#_r1):not(#_r2),.head.solid:not(#_r1):not(#_r2){border-bottom:0!important;box-shadow:none!important}
+.head:not(#_r1):not(#_r2)::after{border:0!important}
 .kakao:not(#_r1){display:flex!important}
 </style>
 </head>
