@@ -1349,6 +1349,8 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 /* ===== 수정5 공통 ===== */
 /* 메뉴 글자체: 모든 페이지 명조로 통일 */
 .menu>a:not(.m-pdf):not(#_r1){font-family:'MaruBuri','Noto Serif KR',serif!important}
+/* 모바일: 양쪽 여백 16 → 26px (모든 페이지 같게) */
+@media (max-width:760px){:root,body{--gut:26px!important}}
 /* 헤더 아래 구분선 삭제 (모든 페이지) */
 .head:not(#_r1):not(#_r2),.head.solid:not(#_r1):not(#_r2){border-bottom:0!important;box-shadow:none!important}
 .head:not(#_r1):not(#_r2)::after{border:0!important}
@@ -1483,7 +1485,7 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 <tr><th>사업자등록번호</th><td>780-86-03029</td></tr>
 <tr><th>통신판매업 신고번호</th><td>제 2026-부산연제-0058 호</td></tr>
 <tr><th>주소</th><td>부산광역시 연제구 월드컵대로79번길 50, 1층</td></tr>
-<tr><th>연락처</th><td>0507-1305-7358 · yiyijanggarden@gmail.com</td></tr>
+<tr><th>연락처</th><td>0507-1305-7358 · <span class="nw">yiyijanggarden@gmail.com</span></td></tr>
 </tbody></table></div>
 <p class="lg-date">이 약관은 2026년 12월 15일부터 적용됩니다.</p></section>
 
@@ -1525,7 +1527,7 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
   addEventListener('scroll',onS,{passive:true});onS();
   /* 섹션 진입 */
   var secs=[].slice.call(document.querySelectorAll('.sec'));
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target;s.classList.add('vis');setTimeout(function(){s.classList.add('done')},2400);io.unobserve(s)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target;s.classList.add('vis');setTimeout(function(){s.classList.add('done')},2400);io.unobserve(s)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
   secs.forEach(function(s){io.observe(s)});
   /* 메뉴 */
   var btn=document.getElementById('burger'),menu=document.getElementById('menu');

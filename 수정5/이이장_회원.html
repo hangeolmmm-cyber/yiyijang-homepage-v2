@@ -1243,6 +1243,9 @@ select:not(#ct-form select):not(#_r1):not(#_r2){-webkit-appearance:none!importan
 @media (max-width:900px){.abx>.abx-img,.abx>.abx-img img,.abx>.abx-img video{margin:0!important;border-radius:0!important}}
 @media (min-width:1001px){#s4 .s4-pic{min-height:clamp(460px,72vh,780px)!important}}
 </style>
+<style id="r5-mb">
+#mb input:is([type=email],[type=password],[type=text]):not(#_r1):not(#_r2):not(#_r3){padding-left:4px!important;padding-right:4px!important}
+</style>
 <style id="s6-global">
 /* ===== 수정3 공통 ===== */
 /* 로고: 원래 로고 이미지(한자·문구 서체 그대로)를 크게 */
@@ -1319,6 +1322,8 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 /* ===== 수정5 공통 ===== */
 /* 메뉴 글자체: 모든 페이지 명조로 통일 */
 .menu>a:not(.m-pdf):not(#_r1){font-family:'MaruBuri','Noto Serif KR',serif!important}
+/* 모바일: 양쪽 여백 16 → 26px (모든 페이지 같게) */
+@media (max-width:760px){:root,body{--gut:26px!important}}
 /* 헤더 아래 구분선 삭제 (모든 페이지) */
 .head:not(#_r1):not(#_r2),.head.solid:not(#_r1):not(#_r2){border-bottom:0!important;box-shadow:none!important}
 .head:not(#_r1):not(#_r2)::after{border:0!important}
@@ -1449,7 +1454,7 @@ window.__mb=function(f){var n=document.getElementById('mbNote');n.textContent='�
   addEventListener('scroll',onS,{passive:true});onS();
   /* 섹션 진입 */
   var secs=[].slice.call(document.querySelectorAll('.sec'));
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target;s.classList.add('vis');setTimeout(function(){s.classList.add('done')},2400);io.unobserve(s)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target;s.classList.add('vis');setTimeout(function(){s.classList.add('done')},2400);io.unobserve(s)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
   secs.forEach(function(s){io.observe(s)});
   /* 메뉴 */
   var btn=document.getElementById('burger'),menu=document.getElementById('menu');

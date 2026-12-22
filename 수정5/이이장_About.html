@@ -1162,6 +1162,8 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 /* ===== 수정5 공통 ===== */
 /* 메뉴 글자체: 모든 페이지 명조로 통일 */
 .menu>a:not(.m-pdf):not(#_r1){font-family:'MaruBuri','Noto Serif KR',serif!important}
+/* 모바일: 양쪽 여백 16 → 26px (모든 페이지 같게) */
+@media (max-width:760px){:root,body{--gut:26px!important}}
 /* 헤더 아래 구분선 삭제 (모든 페이지) */
 .head:not(#_r1):not(#_r2),.head.solid:not(#_r1):not(#_r2){border-bottom:0!important;box-shadow:none!important}
 .head:not(#_r1):not(#_r2)::after{border:0!important}
@@ -1246,7 +1248,7 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
       </div>
       <div class="ahist-row">
         <h3 class="ahist-y">2025</h3>
-        <ul><li>부산 지역사회서비스로 <span class="nw">정원치유 프로그램</span> 신규 등록</li><li>조광페인트와 인지친화 컬러 팔레트 개발·실증 (부산창조경제혁신센터 스타트업 오픈이노베이션 챌린지 in 부산 공모 선정 사업)</li><li>부산기장군치매안심센터와 치매 당사자 <span class="nw">정원치유 프로그램</span> 운영 및 사전·사후 평가 실시 (한국에자이 협업, 사회적경제 SE브릿지 공모선정 사업)</li><li>치매 증상 완화를 위한 <span class="nw">정원치유 프로그램</span> 업무협약 체결<br>(부산기장군치매안심센터·이이장·한국에자이·치매리빙랩)</li></ul>
+        <ul><li>부산 지역사회서비스로 <span class="nw">정원치유 프로그램</span> 신규 등록</li><li>조광페인트와 인지친화 컬러 팔레트 개발·실증 <span class="nw">(부산창조경제혁신센터</span> 스타트업 오픈이노베이션 챌린지 in 부산 공모 선정 사업)</li><li>부산기장군치매안심센터와 치매 당사자 <span class="nw">정원치유 프로그램</span> 운영 및 사전·사후 평가 실시 (한국에자이 협업, 사회적경제 SE브릿지 공모선정 사업)</li><li>치매 증상 완화를 위한 <span class="nw">정원치유 프로그램</span> 업무협약 체결<br>(부산기장군치매안심센터·이이장·한국에자이·치매리빙랩)</li></ul>
       </div>
       <div class="ahist-row">
         <h3 class="ahist-y">2024</h3>
@@ -1306,7 +1308,7 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
   addEventListener('scroll',onS,{passive:true});onS();
   /* 섹션 진입 */
   var secs=[].slice.call(document.querySelectorAll('.sec'));
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target;s.classList.add('vis');setTimeout(function(){s.classList.add('done')},2400);io.unobserve(s)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target;s.classList.add('vis');setTimeout(function(){s.classList.add('done')},2400);io.unobserve(s)}})},{threshold:0,rootMargin:'0px 0px -8% 0px'});
   secs.forEach(function(s){io.observe(s)});
   /* 메뉴 */
   var btn=document.getElementById('burger'),menu=document.getElementById('menu');
