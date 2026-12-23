@@ -3,7 +3,7 @@
    · open:false  → 비공개. 목록과 메뉴에 나오지 않습니다. 상품이 준비되면 true 로 바꾸면 바로 보입니다.
    · 공개 상품이 하나도 없는 메뉴는 저절로 숨겨집니다. SALE 메뉴는 sale(할인가)이 있는 공개 상품이 있을 때만 나옵니다.
    · Wix로 옮기면: 상품 = Wix Stores 상품(노출 여부·할인·재고), 클래스 = Wix Bookings 서비스와 일정에 대응합니다.
-   · 가격·사진·설명은 모두 예시입니다. 업체 자료를 받으면 교체합니다.
+   · real:true 는 업체 자료(12/23)로 채운 상품입니다. 나머지 비공개 상품의 가격·사진은 예시입니다.
    ===================================================================== */
 window.SHOP={
 cats:[
@@ -14,14 +14,15 @@ cats:[
 ],
 items:[
  /* ── 공개: 이니시스 검수용으로 업체가 상세 내용을 보내 주기로 한 상품 ── */
- {id:'araucaria',cat:'plant',sub:'plants',title:'아라우카리아',price:30000,sale:24000,isNew:true,open:true,live:true,mul:true,img:'자료/web/sh_arau.jpg'},
- {id:'tulip',cat:'plant',sub:'plants',title:'튤립 구근',price:15000,sale:12000,isNew:true,open:true,live:true,img:'자료/web/sh_tulip.jpg'},
- {id:'frame',cat:'press',sub:'frame',title:'압화 액자',price:28000,custom:true,isNew:true,open:true,img:'자료/web/sh_frame.jpg'},
- {id:'pouch',cat:'plant',sub:'pouch',title:'루트 파우치',price:15000,isNew:true,open:true,img:'자료/web/sh_pouch.jpg'},
- {id:'sense-book',cat:'book',sub:'sense',title:'『감각의 정원』',price:20000,open:true,fit:true,img:'자료/web/sh_book.webp',by:'이혜숙 지음, 2025',
-  intro:'치매 당사자(10명)와 함께한 정원치유 16회기 프로그램 중 하반기 8회기의 현장 기록'},
- {id:'indoor',cat:'class',sub:'indoor',title:'실내식물 마스터 클래스',price:50000,open:true,img:'자료/web/sh_indoor.jpg'},
- {id:'pressing',cat:'class',sub:'pressing',title:'압화 워크숍',price:40000,open:true,img:'자료/web/sh_ws.jpg'},
+ {id:'araucaria',cat:'plant',sub:'plants',title:'아라우카리아 소형',tag:'사계절이 푸른 작은 크리스마스 트리',en:'Norfolk Island Pine',price:15000,sale:13500,from:true,isNew:true,open:true,live:true,real:true,img:'자료/web/pa_1.jpg',imgs:['pa_1','pa_2','pa_pot','pa_saucer'],
+  opts:[{n:'구성 선택',c:[{t:'식물만 구매',price:15000,sale:13500},{t:'앙비까사 콘형 토분 + 플라스틱 원형 밤색 받침',price:30000,sale:27000,note:'크리스마스 오너먼트 제외'}]},{n:'포장 옵션',c:[{t:'나의 반려식물이에요. (+0원)',s:'기본 포장'},{t:'선물입니다. (+0원)',s:'리본 포장'}]}]},
+ {id:'tulip',cat:'plant',sub:'plants',title:'튤립 구근',price:15000,sale:12000,open:false,live:true,img:'자료/web/sh_tulip.jpg'},
+ {id:'frame',cat:'press',sub:'frame',title:'압화 액자',price:28000,custom:true,open:false,img:'자료/web/sh_frame.jpg'},
+ {id:'pouch',cat:'plant',sub:'pouch',title:'루트 파우치',price:15000,open:false,img:'자료/web/sh_pouch.jpg'},
+ {id:'sense-book',cat:'book',sub:'sense',title:'감각의 정원',tag:'식물 감각을 통한 인지증 정원치유 여정',by:'이혜숙 지음 · 발코니',price:16800,sale:13440,isNew:true,open:true,real:true,fit:true,img:'자료/web/sh_book.webp',imgs:['sh_book.webp','pb_front','pb_back','pb_toc','pb_in']},
+ {id:'indoor',cat:'class',sub:'indoor',title:'실내식물 마스터 클래스',price:50000,open:false,img:'자료/web/sh_indoor.jpg'},
+ {id:'pressing',cat:'class',sub:'pressing',title:'압화 워크숍',en:'Pressed Flower Workshop',tag:'계절의 꽃과 잎을 담는 시간',price:33000,from:true,isNew:true,open:true,real:true,img:'자료/web/pw_6.jpg',imgs:['pw_6','pw_4','pw_3','pw_2','pw_1','pw_5'],
+  book:[{t:'압화 액자 만들기',price:33000,s:'1회'},{t:'식물 압화부터 액자까지',price:55000,s:'총 2회',next:7}]},
  {id:'cert',cat:'class',sub:'cert',title:'정원힐링돌봄전문가 민간자격과정',soon:'2027년 4월 개강 예정',open:true,img:'자료/web/sh_cert.jpg'},
  /* ── 비공개: 상품이 준비되면 open:true ── */
  {id:'sea',cat:'press',sub:'sea',title:'부산 바다 해조류 압화 액자',price:45000,custom:true,open:false,img:'자료/web/sh_print.jpg'},
@@ -35,9 +36,10 @@ items:[
  {id:'repot',cat:'class',sub:'repot',title:'반려식물 심기 워크숍',price:35000,open:false,img:'자료/web/sh_repot.jpg'},
  {id:'bulb',cat:'class',sub:'bulb',title:'구근 심기 워크숍',price:35000,open:false,img:'자료/web/sh_bulb.jpg'}
 ],
-/* 일정: 업체 예시 표 그대로. from=신청 시작, to=신청 마감, cap=정원, booked=확정 인원, wait=대기 정원, waited=대기 인원 (인원은 예시) */
+/* 매주 반복 수업: 요일(0=일 … 6=토), 시간, 정원만 적으면 앞으로 weeks주 일정이 저절로 만들어집니다 */
+weekly:[{item:'pressing',title:'압화 워크숍',dow:6,times:[['14:00','15:00'],['16:00','17:00']],cap:8,weeks:8}],
+/* 그 밖의 일정(예시, 비공개 수업). from=신청 시작, to=신청 마감, cap=정원, booked=확정 인원, wait=대기 정원, waited=대기 인원 (인원은 예시) */
 sessions:[
- {id:'s1',item:'pressing',title:'계절 압화 워크숍',date:'2027-01-16',s:'14:00',e:'16:00',from:'2026-12-20',to:'2027-01-14',cap:10,booked:3,wait:3,waited:0},
  {id:'s2',item:'indoor',title:'실내식물 마스터 클래스',date:'2027-01-23',s:'10:00',e:'12:00',from:'2026-12-20',to:'2027-01-21',cap:10,booked:4,wait:3,waited:0},
  {id:'s3',item:'bulb',title:'튤립 구근 심기 워크숍',date:'2027-01-30',s:'14:00',e:'15:30',from:'2027-01-11',to:'2027-01-28',cap:10,booked:0,wait:3,waited:0},
  {id:'s4',item:'repot',title:'반려식물 심기 워크숍',date:'2027-02-06',s:'10:00',e:'12:00',from:'2027-01-18',to:'2027-02-04',cap:10,booked:0,wait:3,waited:0}
