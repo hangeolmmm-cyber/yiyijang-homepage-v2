@@ -1751,7 +1751,7 @@ document.addEventListener('mouseleave',function(){c.classList.remove('on')});})(
    · 결제 폼에 들어가는 값: version, mid, oid, price, timestamp, signature, verification, mKey,
      currency(WON), goodname, buyername, buyertel, buyeremail, returnUrl, closeUrl, gopaymethod
    ===================================================================== */
-var SHIP={fee:4000,free:50000};   /* 예시 배송비 (SHOP 페이지와 같게) */
+var SHIP={one:3500,many:4000,free:50000};   /* 배송비 (SHOP 페이지와 같게) */
 function won(n){return (Number(n)||0).toLocaleString('ko-KR')+'원'}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var items=[];
@@ -1761,7 +1761,7 @@ var goods=items.filter(function(x){return x.type!=='class'}),sub=items.reduce(fu
 document.getElementById('coItems').innerHTML=items.length?items.map(function(x){return '<div class="co-item"><img src="'+esc(x.image)+'" alt=""><div><b>'+esc(x.title)+'</b><small>'+(x.type==='class'?esc(x.when)+' · '+x.qty+'명':'수량 '+x.qty)+'</small></div><span>'+won(x.price*x.qty)+'</span></div>'}).join(''):'<p class="co-empty">담긴 상품이 없습니다. SHOP에서 상품을 담아 주세요.</p>';
 document.getElementById('coSub').textContent=won(sub);
 function calc(){var visit=document.querySelector('[name=recv]:checked').value==='visit';
-  ship=(!gsub||visit||gsub>=SHIP.free)?0:SHIP.fee;total=sub+ship;
+  ship=(!gsub||visit||gsub>=SHIP.free)?0:goods.reduce(function(a,x){return a+x.qty},0)>1?SHIP.many:SHIP.one;total=sub+ship;
   document.getElementById('coShip').textContent=!gsub?'-':visit?'방문 수령':ship?won(ship):'무료';document.getElementById('coTotal').textContent=won(total);
   var a=document.getElementById('coAddr'),no=visit||(items.length>0&&!goods.length);a.hidden=no;a.disabled=no;document.getElementById('coVisit').hidden=!visit}
 if(items.length&&!goods.length)document.getElementById('coRecv').hidden=true;

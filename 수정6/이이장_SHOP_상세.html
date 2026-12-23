@@ -1310,7 +1310,7 @@ section.abx .abx-txt:not(#_r1):not(#_r2):not(#_r3){padding:44px var(--gut,20px) 
 .kakao:not(#_r1){display:flex!important}
 </style>
 <style id="r5-cur">.menu>a[aria-current="page"]:not(.m-pdf):not(#_r1){color:#6B8A3A!important;font-weight:600!important;opacity:1!important}.menu>a[aria-current="page"]::after{transform:scaleX(1)!important}</style>
-<link rel="stylesheet" href="자료/web/shop.css">
+<link rel="stylesheet" href="자료/web/shop.css?v=2">
 </head>
 <body class="lhero">
 
@@ -1652,7 +1652,7 @@ document.addEventListener('mouseleave',function(){c.classList.remove('on')});})(
    · Wix Stores 연결 시: currentCart.addToCurrentCart() 로 바꾸면 같은 버튼이 Wix 장바구니에 담습니다.
    ===================================================================== */
 function won(n){return (Number(n)||0).toLocaleString('ko-KR')+'원'}
-var SHIP={fee:4000,free:50000};   /* 배송비: 4,000원 / 50,000원 이상 무료 */
+var SHIP={one:3500,many:4000,free:50000};   /* 배송비: 1개 3,500원 · 2개 이상 4,000원 · 50,000원 이상 무료 */
 var Cart=(function(){
   var KEY='yy_cart',items=[];
   try{items=JSON.parse(localStorage.getItem(KEY)||'[]').filter(function(x){return !/^demo-/.test(x.id)})}catch(e){items=[]}
@@ -1668,7 +1668,7 @@ var Cart=(function(){
     if(!items.length){list.innerHTML='<p class="cd-empty">장바구니가 비어 있습니다.</p>'}
     else list.innerHTML=items.map(function(x){return '<div class="cd-item"><img src="'+esc(x.image)+'" alt=""><div><b>'+esc(x.title)+'</b><span>'+won(x.price)+'</span>'+
       '<div class="cd-qty"><button type="button" data-q="-1" data-id="'+esc(x.id)+'" aria-label="수량 줄이기">−</button><em>'+x.qty+'</em><button type="button" data-q="1" data-id="'+esc(x.id)+'" aria-label="수량 늘리기">+</button></div></div></div>'}).join('');
-    var s=sub(),ship=(!s||s>=SHIP.free)?0:SHIP.fee;
+    var s=sub(),ship=(!s||s>=SHIP.free)?0:count()>1?SHIP.many:SHIP.one;
     el.querySelector('.cd-sub').textContent=won(s);el.querySelector('.cd-ship').textContent=s?(ship?won(ship):'무료'):'-';el.querySelector('.cd-total').textContent=won(s+ship);
     var go=el.querySelector('.cd-go');go.classList.toggle('off',!items.length);
     go.href='이이장_주문결제.html#'+encodeURIComponent(JSON.stringify(items));
@@ -1682,8 +1682,9 @@ var Cart=(function(){
   render();return {add:add};
 })();
 </script>
-<script src="자료/web/shop-data.js"></script>
-<script src="자료/web/shop.js"></script>
+<script src="자료/web/shop-data.js?v=2"></script>
+<script src="자료/web/shop-body.js?v=2"></script>
+<script src="자료/web/shop.js?v=2"></script>
 <script id="kbreak-js">(function(){var S='main p,main h2,main h3,main h4,main dd,main li,main figcaption,main blockquote,section p,section h2,section h3,section h4,section dd,section li,section figcaption,section blockquote';
 function fix(e){if(e.dataset.kb||e.closest('header,footer,nav,button'))return;if((e.textContent||'').trim().length<14)return;e.dataset.kb=1;
 var w=document.createTreeWalker(e,4),n,a=[];while(n=w.nextNode())a.push(n);
