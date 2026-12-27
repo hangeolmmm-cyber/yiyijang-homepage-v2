@@ -1744,7 +1744,7 @@ document.addEventListener('mouseleave',function(){c.classList.remove('on')});})(
 </style>
 
 
-<script src="자료/web/posts-old.js"></script>
+<script src="자료/web/posts-old.js?v=2"></script>
 <script>
 /* =====================================================================
    소식 상세 — Wix Headless(Blog) 연결 준비
@@ -1814,7 +1814,7 @@ function renderBody(body,coverId){
     h+='<div class="pd-gal '+cls+'">'+run.map(function(id){return '<img src="'+esc(WIMG(id,n===1?1600:900))+'" data-big="'+esc(WIMG(id,2000))+'" alt="" loading="lazy">'}).join('')+'</div>';run=[]}
   function closeList(){if(ul){h+='</'+ul+'>';ul=null}}
   body.forEach(function(b){
-    if(b.img){if(b.img===coverId)return;closeList();run.push(b.img);return}
+    if(b.img){if(b.img===coverId||(window.BLOCKED_IMG||'').indexOf(b.img)>-1)return;closeList();run.push(b.img);return}
     flush();
     if(b.li!=null){var tg=b.ord?'ol':'ul';if(ul!==tg){closeList();h+='<'+tg+'>';ul=tg}h+='<li>'+lk(b)+'</li>';return}
     closeList();
